@@ -1,0 +1,36 @@
+<% var pageTitle = "Admin — ShopEase"; %>
+<%- include('partials/header') %>
+
+<div class="page-shell">
+  <h1 class="page-title">Admin panel</h1>
+  <p class="page-sub">All products currently listed by sellers on ShopEase.</p>
+
+  <div class="admin-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Title</th>
+          <th>Price</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (typeof results !== 'undefined' && results && results.length > 0) { %>
+          <% results.forEach(function(item) { %>
+            <tr>
+              <td><img src="<%= item.image_path %>" alt="<%= item.title %>"></td>
+              <td><%= item.title %></td>
+              <td>$<%= parseFloat(item.price).toFixed(2) %></td>
+              <td><%= item.description %></td>
+            </tr>
+          <% }); %>
+        <% } else { %>
+          <tr><td colspan="4" style="text-align:center; color:#9aa1ab; padding:32px;">No products listed yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

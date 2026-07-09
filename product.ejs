@@ -1,0 +1,31 @@
+<% var pageTitle = "Sell a product — ShopEase"; %>
+<%- include('partials/header') %>
+
+<div class="page-shell">
+  <h1 class="page-title">List a new product</h1>
+  <p class="page-sub">Fill in the details below and your item goes live on ShopEase right away.</p>
+
+  <div class="upload-card">
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+      <div class="field">
+        <label for="title">Product title</label>
+        <input type="text" id="title" name="title" placeholder="e.g. Wireless Headphones Pro" required>
+      </div>
+      <div class="field">
+        <label for="price">Price (USD)</label>
+        <input type="number" id="price" name="price" step="0.01" min="0" placeholder="0.00" required>
+      </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="Tell buyers what makes this product great"></textarea>
+      </div>
+      <div class="field">
+        <label for="image">Product photo</label>
+        <input type="file" id="image" name="image" accept="image/*" required>
+      </div>
+      <button type="submit" class="submit-btn">List product →</button>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
